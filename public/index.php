@@ -7,6 +7,8 @@ require __DIR__ . '/../modeles/reserver.php';
 
 use App\Database;
 
+const dateJour = '2026-03-02'; // Date du jour pour les tests (à remplacer par date('Y-m-d') en production)
+
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
@@ -19,7 +21,7 @@ Flight::route('GET /', function () {
         'message' => null,        // texte affiché en haut de page
         'type' => 'succes',       // 'succes' ou 'erreur'
         'saisie' => [],           // valeurs à remettre dans le formulaire
-        'dateJour' => '2026-03-02',
+        'dateJour' => dateJour,
     ]);
 });
 
@@ -42,7 +44,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Tous les champs sont obligatoires.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -55,7 +57,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nom et le prénom doivent contenir au moins 1 caractères.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -66,7 +68,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nom et le prénom ne doivent pas dépasser 50 caractères.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -79,7 +81,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nombre de couverts doit être un entier positif.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -90,7 +92,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nombre de couverts doit être un entier.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -101,7 +103,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nombre de couverts doit être un entier.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -112,7 +114,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nombre de couverts doit être supérieur à 0.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -123,7 +125,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le nombre de couverts ne doit pas dépasser 50.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -136,7 +138,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R1 - Le menu sélectionné n\'existe pas.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -149,7 +151,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R2 - Les dates doivent être au format AAAA-MM-JJ.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -160,7 +162,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R2 - Les dates doivent être valides.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -175,7 +177,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R2 - La date de début doit être antérieure à la date de fin.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -186,7 +188,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R2 - La date de début doit être postérieure à la date du jour.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -197,7 +199,7 @@ Flight::route('POST /reserver', function () {
             'message' => 'R3 - La date de fin doit être postérieure d\'au moins 2 jours à la date du jour.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
@@ -208,11 +210,10 @@ Flight::route('POST /reserver', function () {
             'message' => 'R2 - La période de réservation ne doit pas dépasser 5 jours.',
             'type' => 'erreur',
             'saisie' => $_POST,
-            'dateJour' => '2026-03-02',
+            'dateJour' => dateJour,
         ]);
         return;
     }
-    
 
 });
 
