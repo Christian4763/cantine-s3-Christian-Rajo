@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../modeles/reserver.php';
 
 use App\Database;
 
@@ -20,6 +21,93 @@ Flight::route('GET /', function () {
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => '2026-03-02',
     ]);
+});
+
+Flight::route('POST /reserver', function () {
+    $pdo = Database::connexion();
+
+    // Récupération des données du formulaire
+    $nom = Flight::request()->data->client;
+    $dateDebut = Flight::request()->data->date_debut;
+    $dateFin = Flight::request()->data->date_fin;
+    $dateJour = Flight::request()->data->date_jour;
+    $menuCode = Flight::request()->data->menu;
+    $couverts = Flight::request()->data->couverts;
+
+    // Validation des données (exemple simple)
+    if (empty($nom) || empty($dateDebut) || empty($dateFin) || empty($menuCode) || empty($couverts) || empty($dateJour)) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Tous les champs sont obligatoires.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+
+    if(mb_strlen(trim($nom)) > 40) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Le nom et le prénom ne doivent pas dépasser 50 caractères.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+
+    if(is_numeric($couverts) && (int)$couverts <= 0) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Le nombre de couverts doit être un entier positif.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if(!is_numeric($couverts)) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Le nombre de couverts doit être un entier.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if((int) $couverts > 50){
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Le nombre de couverts ne doit pas dépasser 50.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+
+    if(!checkMenu($menuCode)) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Le menu sélectionné n\'existe pas.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+
+    
+
+
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
