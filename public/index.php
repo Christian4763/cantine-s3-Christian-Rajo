@@ -50,7 +50,7 @@ Flight::route('POST /reserver', function () {
     }
 
     //nom
-    if(mb_strlen(trim($nom)) < 1) {
+    if(strlen(trim($nom)) < 1) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
@@ -61,7 +61,7 @@ Flight::route('POST /reserver', function () {
         ]);
         return;
     }
-    else if(mb_strlen(trim($nom)) > 40) {
+    else if(strlen(trim($nom)) > 40) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
@@ -211,6 +211,29 @@ Flight::route('POST /reserver', function () {
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => dateJour,
+        ]);
+        return;
+    }
+    else if($dateDebutObj->diff($dateJourObj)->days <= 1) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R3 - La date de début doit être postérieure à la date du jour.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+
+    if($erreur = verifierDisponibilite($pdo, $dateDebut, $dateFin, (int)$couverts)) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => $erreur,
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
         ]);
         return;
     }
