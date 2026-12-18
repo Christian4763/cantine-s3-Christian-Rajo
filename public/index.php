@@ -47,7 +47,19 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    if(mb_strlen(trim($nom)) > 40) {
+    //nom
+    if(mb_strlen(trim($nom)) < 1) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Le nom et le prénom doivent contenir au moins 1 caractères.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if(mb_strlen(trim($nom)) > 40) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
@@ -59,6 +71,7 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    //couverts
     if(is_numeric($couverts) && (int)$couverts <= 0) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -93,6 +106,7 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    //menu
     if(!checkMenu($menuCode)) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -105,6 +119,7 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    //dates
     if(DateTime::createFromFormat('Y-m-d', $dateDebut) === false || DateTime::createFromFormat('Y-m-d', $dateFin) === false) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
@@ -163,6 +178,7 @@ Flight::route('POST /reserver', function () {
         ]);
         return;
     }
+    
 
 });
 
