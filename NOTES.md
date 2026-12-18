@@ -102,7 +102,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 1. Ces contrôles sont côté client : on peut les contourner.
    Le serveur peut donc recevoir `abc` ou `2026-02-30`. Seul le contrôle en PHP est fiable.
 
-2. 
+2. Dans la requête SQL de R4, avec la condition `statut = 'confirmee'`.
+   Si on l'oubliait, une réservation annulée garderait ses places et Mme Hanta verrait
+   des refus « plus assez de places » à tort (cas N1-22).
 
 3. Pour que le même résultat s'affiche toujours : le premier refus s'affiche seul.
    Exemple : couverts `abc` et fin avant début violent R1 et R2 ; R1 s'affiche, car elle est contrôlée en premier.

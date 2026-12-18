@@ -17,7 +17,7 @@
 | | T4 : jeux d'essai du niveau 1 sur le code du binôme | | | |
 | | Journal du niveau 1 et étiquette `niveau-1` | | | |
 | | T5 : fonction de calcul du montant (R5, R6, R7), enregistrement, message | | | |
-| | T6 : route `POST /annuler/@id` et R8 | | | |
+| 18-12-2026 17:11 | T6 : route `POST /annuler/@id` et R8 |  | N2-10 -> N2-19 | |
 | | T7 : jeux d'essai du niveau 2 sur le code du binôme | | | |
 | | T8 : journaux, réponses dans `NOTES.md`, étiquette `niveau-2` | | | |
 | | | | | |
