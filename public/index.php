@@ -39,7 +39,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Tous les champs sont obligatoires.',
+            'message' => 'R1 - Tous les champs sont obligatoires.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -52,7 +52,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Le nom et le prénom doivent contenir au moins 1 caractères.',
+            'message' => 'R1 - Le nom et le prénom doivent contenir au moins 1 caractères.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -63,7 +63,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Le nom et le prénom ne doivent pas dépasser 50 caractères.',
+            'message' => 'R1 - Le nom et le prénom ne doivent pas dépasser 50 caractères.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -76,7 +76,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Le nombre de couverts doit être un entier positif.',
+            'message' => 'R1 - Le nombre de couverts doit être un entier positif.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -87,7 +87,29 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Le nombre de couverts doit être un entier.',
+            'message' => 'R1 - Le nombre de couverts doit être un entier.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if(!ctype_digit($couverts)) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R1 - Le nombre de couverts doit être un entier.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if((int) $couverts < 1){
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R1 - Le nombre de couverts doit être supérieur à 0.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -98,7 +120,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Le nombre de couverts ne doit pas dépasser 50.',
+            'message' => 'R1 - Le nombre de couverts ne doit pas dépasser 50.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -111,7 +133,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Le menu sélectionné n\'existe pas.',
+            'message' => 'R1 - Le menu sélectionné n\'existe pas.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -124,7 +146,18 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'Les dates doivent être au format AAAA-MM-JJ.',
+            'message' => 'R2 - Les dates doivent être au format AAAA-MM-JJ.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if(checkdate((int)substr($dateDebut, 5, 2), (int)substr($dateDebut, 8, 2), (int)substr($dateDebut, 0, 4)) === false || checkdate((int)substr($dateFin, 5, 2), (int)substr($dateFin, 8, 2), (int)substr($dateFin, 0, 4)) === false) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'R2 - Les dates doivent être valides.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -134,11 +167,12 @@ Flight::route('POST /reserver', function () {
     $dateDebutObj = new DateTime($dateDebut);
     $dateFinObj = new DateTime($dateFin);
     $dateJourObj = new DateTime($dateJour);
+
     if($dateDebutObj >= $dateFinObj) {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'La date de début doit être antérieure à la date de fin.',
+            'message' => 'R2 - La date de début doit être antérieure à la date de fin.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -149,7 +183,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'La date de début doit être postérieure à la date du jour.',
+            'message' => 'R2 - La date de début doit être postérieure à la date du jour.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -160,7 +194,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'La date de fin doit être postérieure d\'au moins 2 jours à la date du jour.',
+            'message' => 'R3 - La date de fin doit être postérieure d\'au moins 2 jours à la date du jour.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
@@ -171,7 +205,7 @@ Flight::route('POST /reserver', function () {
         Flight::render('accueil', [
             'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
             'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-            'message' => 'La période de réservation ne doit pas dépasser 5 jours.',
+            'message' => 'R2 - La période de réservation ne doit pas dépasser 5 jours.',
             'type' => 'erreur',
             'saisie' => $_POST,
             'dateJour' => '2026-03-02',
