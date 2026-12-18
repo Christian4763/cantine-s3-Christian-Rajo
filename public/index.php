@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../modeles/reserver.php';
+require __DIR__ . '/../modeles/prix.php';
 
 use App\Database;
 
@@ -238,6 +239,14 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => 'Réservation enregistrée. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.',
+        'type' => 'succes',
+        'saisie' => [],
+        'dateJour' => $dateJour,
+    ]);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
