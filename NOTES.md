@@ -4,11 +4,11 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
+| Étudiant A | MAMISOA Christian Franck | ETU004763 | Christian4763 |
 | Étudiant B | | ETU | |
 
 Adresse du dépôt public : 
-
+    https://github.com/Christian4763/cantine-s3-Christian-Rajo
 ---
 
 ## Aide-mémoire
@@ -80,7 +80,18 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+| Règle | Où elle se trouve | Pourquoi ce choix | Qui |
+|---|---|---|---|
+| Date du jour | champ `date_jour` du formulaire, lu dans `POST /reserver` | Les jeux d'essai sont écrits pour le 2026-03-02 : aucune lecture de l'horloge | A et B |
+| R1 | `public/index.php`, route `POST /reserver` *(à confirmer)* | Premier contrôle de l'ordre R1, R2, R3, R4 ; le premier refus s'affiche seul | A |
+| R2 | idem *(à confirmer)* | Une date est valide si le texte reformaté est identique au texte saisi (cas du 2026-02-30) | A |
+| R3, R4 | <fichier de B> | Un fichier par tâche pour limiter les conflits Git | B |
+| Réservations annulées | requête de R4 : `statut = 'confirmee'` | Une annulation libère les places (cas N1-22) | B |
+| Requêtes SQL | partout `prepare` / `execute` | Aucune variable collée dans le SQL | A et B |
+
+**Difficultés**
+- <Date : format et date inexistante, usage de la fonction `checkdate()` avant de transformer les chaines de caractere en date.>
+- <Autre problème, sa cause et ta solution.>
 
 ---
 
@@ -88,9 +99,13 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
+1. Ces contrôles sont côté client : on peut les contourner.
+   Le serveur peut donc recevoir `abc` ou `2026-02-30`. Seul le contrôle en PHP est fiable.
+
 2. 
-3. 
+
+3. Pour que le même résultat s'affiche toujours : le premier refus s'affiche seul.
+   Exemple : couverts `abc` et fin avant début violent R1 et R2 ; R1 s'affiche, car elle est contrôlée en premier.
 
 ### Niveau 2
 
