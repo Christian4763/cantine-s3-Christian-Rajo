@@ -11,8 +11,8 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 18-12-2026 13:29 | Dépôt public créé, premier commit « Projet de départ » | d60b5a8 | | |
-| 18-12-2026 15:07 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès ou d'erreur |  | | |
-| | T2 : R1 (nom, couverts, menu) et R2 (dates, durée) | `243b940`, `e9651a0`, `bae3877` | N1-01 -> N1-14 | |
+| 18-12-2026 14:30 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès ou d'erreur | `d60b5a8` | | |
+| 18-12-2026 15:07 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée) | `243b940`, `e9651a0`, `bae3877`, `acd00af` | N1-01 -> N1-14 | |
 | | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour) | | | |
 | | T4 : jeux d'essai du niveau 1 sur le code du binôme | | | |
 | | Journal du niveau 1 et étiquette `niveau-1` | | | |
