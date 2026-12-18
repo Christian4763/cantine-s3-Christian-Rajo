@@ -105,8 +105,64 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    
-
+    if(DateTime::createFromFormat('Y-m-d', $dateDebut) === false || DateTime::createFromFormat('Y-m-d', $dateFin) === false) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'Les dates doivent être au format AAAA-MM-JJ.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    $dateDebutObj = new DateTime($dateDebut);
+    $dateFinObj = new DateTime($dateFin);
+    $dateJourObj = new DateTime($dateJour);
+    if($dateDebutObj >= $dateFinObj) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'La date de début doit être antérieure à la date de fin.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if($dateDebutObj < $dateJourObj) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'La date de début doit être postérieure à la date du jour.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if($dateFinObj->diff($dateJourObj)->days <= 1 ) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'La date de fin doit être postérieure d\'au moins 2 jours à la date du jour.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
+    else if($dateFinObj->diff($dateDebutObj)->days > 5) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+            'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+            'message' => 'La période de réservation ne doit pas dépasser 5 jours.',
+            'type' => 'erreur',
+            'saisie' => $_POST,
+            'dateJour' => '2026-03-02',
+        ]);
+        return;
+    }
 
 });
 

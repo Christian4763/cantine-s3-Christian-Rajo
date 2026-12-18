@@ -10,7 +10,7 @@
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 18-12-2026 | Dépôt public créé, premier commit « Projet de départ » | d60b5a8 | | |
+| 18-12-2026 13:29 | Dépôt public créé, premier commit « Projet de départ » | d60b5a8 | | |
 | 18-12-2026 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès ou d'erreur |  | | |
 | | T2 : R1 (nom, couverts, menu) et R2 (dates, durée) | | | |
 | | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour) | | | |

@@ -9,8 +9,8 @@
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 18-12-2026 | chatgpt | fonction pour voir si une date existe | **Gardée** | usage de la fonction |  |
-| 2 | | | | | | |
+| 1 | 18-12-2026 | chatgpt | fonction pour voir si une date existe | **Gardée** | usage de la fonction | bae3877 |
+| 2 | 18-12-2026 | chatgpt | fonction pour verifier si le format de date | **Gardée** | usage de la fonction | bae3877 |
 | 3 | | | | | | |
 | 4 | | | | | | |
 
