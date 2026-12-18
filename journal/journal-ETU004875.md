@@ -16,7 +16,7 @@
 | 18-12-2026 15:01 | T3 : R3 (délai de 2 jours) et R4 (disponibilité jour par jour) | `80158d0` | N1-15 -> N1-20 | Christian |
 | | T4 : jeux d'essai du niveau 1 sur le code du binôme | | | |
 | | Journal du niveau 1 et étiquette `niveau-1` | | | |
-| 18-12-2026 16:58 | T5 : fonction de calcul du montant (R5, R6, R7), enregistrement, message |  | N2-1 -> N2-10 | Christian |
+| 18-12-2026 16:58 | T5 : fonction de calcul du montant (R5, R6, R7), enregistrement, message | `7bba367` | N2-1 -> N2-10 | Christian |
 | | T6 : route `POST /annuler/@id` et R8 | | | |
 | | T7 : jeux d'essai du niveau 2 sur le code du binôme | | | |
 | | T8 : journaux, réponses dans `NOTES.md`, étiquette `niveau-2` | | | |
